@@ -202,6 +202,14 @@ details.fq summary::-webkit-details-marker{display:none}details.fq div{padding:0
 }
 @media(min-width:901px){.modal{align-items:center}.sheet{border-radius:24px;padding-top:18px}.grab{display:none}.sh-f{bottom:-20px}.toast{bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.stbt{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:auto}.stbt .btn{min-height:40px;padding:0 12px}.stghost{opacity:.4}
+.ocrow{border:1.5px dashed var(--line);border-radius:16px;padding:10px;margin-bottom:6px;position:relative}.ocrow[data-conn="arrow"]:not(:last-child){margin-bottom:34px}.ocrow[data-conn="arrow"]:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-31px;transform:translateX(-50%);color:#9aa5a0;font-size:26px;line-height:1}
+.ochead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.ocrn{color:#9a7a2c}.ocrg,.ocg{cursor:grab;color:#9a7a2c;padding:8px;touch-action:none}
+.oclist{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;min-height:54px;padding:4px}.ocrow[data-peer="both"] .oclist{gap:30px}
+.ocn{position:relative;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--dark,#0D2F28);border-radius:14px;padding:6px 8px;max-width:100%;transition:transform .2s,box-shadow .2s}.ocn:hover{box-shadow:0 8px 18px -14px #000}.ocn.sel{box-shadow:0 0 0 3px rgba(214,181,109,.7)}
+.ocn.sz-l{padding:12px 14px;min-width:240px;font-size:1.1em}.ocn.sz-s{padding:4px 6px;font-size:.88em}.oct{flex:1;min-width:0;text-align:center}.oct small,.oct em{display:block;color:#7b8983;font-style:normal;font-size:.85em}
+.ocrow[data-peer="both"] .ocn+.ocn::before{content:"\2194";position:absolute;left:-23px;top:50%;transform:translateY(-50%);color:#9aa5a0;font-size:20px}
+.ocf{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}.ocf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5b6b64}.ocf input,.ocf select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;background:#fff}
 </style>
 </head>
 <body>
@@ -337,7 +345,7 @@ function putSession(url,file,onProg){return new Promise((res,rej)=>{const x=new 
   x.upload.onprogress=e=>{if(e.lengthComputable&&onProg)onProg(e.loaded/e.total)};
   x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText))}catch(e){rej(new Error('উত্তর বোঝা যায়নি'))}}else rej(new Error('ভিডিও আপলোড ব্যর্থ ('+x.status+')'))};
   x.onerror=()=>rej(new Error('ভিডিও আপলোড ব্যর্থ — নেটওয়ার্ক/CORS সমস্যা। ছোট ভিডিও হলে Drive-এ নিজে আপলোড করে লিংক পেস্ট করুন, বড় ভিডিও YouTube-এ (Unlisted) দিন।'));x.send(file)})}
-const FOLDERS={projects:'projects',gallery:'gallery',news:'news',team:'team',stories:'stories',site:'site'};
+const FOLDERS={activities:'projects',projects:'projects',gallery:'gallery',news:'news',team:'team',stories:'stories',site:'site'};
 const LIB={utif:'https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js',pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'};
 const extOf=n=>((String(n||'').match(/\.(\w+)$/)||[])[1]||'').toLowerCase();
 function loadScript(src){return new Promise((res,rej)=>{const old=document.querySelector(`script[data-lib="${src}"]`);if(old){old.dataset.ok?res():old.addEventListener('load',res);return}const s=document.createElement('script');s.src=src;s.dataset.lib=src;s.onload=()=>{s.dataset.ok=1;res()};s.onerror=()=>{s.remove();rej(new Error('রূপান্তরের লাইব্রেরি লোড হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন'))};document.head.appendChild(s)})}
@@ -380,8 +388,8 @@ function askConfirm(title,text,okLabel='মুছে ফেলুন'){return ne
   $('#cf-no').onclick=()=>{closeModal();res(false)};$('#cf-yes').onclick=()=>{closeModal();res(true)}})}
 
 /* ---------- data model ---------- */
-const COL={projects:'projects',gallery:'gallery',news:'news',team:'team',stories:'testimonials',volunteers:'volunteers',messages:'messages'};
-const D={projects:[],gallery:[],news:[],team:[],stories:[],volunteers:[],messages:[],site:{},content:{t:{},img:{}}};
+const COL={activities:'activities',projects:'projects',gallery:'gallery',news:'news',team:'team',stories:'testimonials',volunteers:'volunteers',messages:'messages'};
+const D={activities:[],projects:[],gallery:[],news:[],team:[],stories:[],volunteers:[],messages:[],site:{},content:{t:{},img:{}}};
 const L={};// loaded flags
 const STATUS=[['ongoing','চলমান'],['completed','সম্পন্ন'],['planned','পরিকল্পিত']];
 const stLabel=Object.fromEntries(STATUS);
@@ -389,6 +397,12 @@ const INTEREST={relief:'ত্রাণ বিতরণ ও ক্ষেত্�
 const SLOT_OPTS=[['','— পদ বাছুন —'],['president','সভাপতি / প্রধান সমন্বয়ক'],['vice','সহ-সভাপতি'],['gensec','সাধারণ সম্পাদক'],['jgensec','সহ-সাধারণ সম্পাদক'],['advisor','উপদেষ্টা পরিষদ'],['fin_tech','অর্থ ও প্রযুক্তি সম্পাদক'],['asst_fin_tech','সহকারী অর্থ ও প্রযুক্তি সম্পাদক'],['finance','অর্থ সম্পাদক'],['tech','প্রযুক্তি সম্পাদক'],['ulama','ওলামা বিষয়ক সম্পাদক'],['other','অন্যান্য (নিজে পদবি লিখুন)']];
 const slotLabel=Object.fromEntries(SLOT_OPTS);
 const ENT={
+ activities:{one:'কার্যক্রম',title:'মূল কার্যক্রমসমূহ',icon:'fa-list-check',order:'top',
+   fields:[{k:'category_bn',label:'ছোট ক্যাটাগরি (বাংলা) — যেমন: শিক্ষা সংস্কার',max:40},{k:'category_en',label:'Category (English)',max:40},
+    {k:'title_bn',label:'শিরোনাম (বাংলা)',req:1,max:100},{k:'title_en',label:'Title (English)',max:100},
+    {k:'desc_bn',label:'বিবরণ (বাংলা)',type:'textarea',rows:4,req:1,max:600},{k:'desc_en',label:'Description (English)',type:'textarea',rows:4,max:600},
+    {k:'img',label:'প্রধান ছবি (ঐচ্ছিক)',type:'image',full:1,hint:'কার্ডের ওপরে। JPG, ১২০০×৮০০ (৩:২), ৫০০ KB-এর কম।'},{k:'images',label:'আরও ছবি (একাধিক দিলে কার্ডে নিজে নিজে স্লাইড হবে)',type:'imglist',full:1}],
+   item:d=>({t:d.title_bn||d.title_en,s:d.category_bn||'',th:d.img})},
  projects:{one:'প্রকল্প',title:'প্রকল্পসমূহ',icon:'fa-diagram-project',order:'top',
   fields:[{k:'status',label:'অবস্থা',type:'select',opts:STATUS,req:1,full:1},
    {k:'title_bn',label:'শিরোনাম (বাংলা)',req:1,max:150},{k:'title_en',label:'Title (English)',max:150},
@@ -434,12 +448,12 @@ const Q={},F={volunteers:'all',messages:'all'};
 let route='dashboard',dirty=false,statsAnim=false;
 
 /* ---------- navigation ---------- */
-const NAV=[['dashboard','fa-gauge-high','ড্যাশবোর্ড'],['projects','fa-diagram-project','প্রকল্প'],['gallery','fa-images','গ্যালারি'],['news','fa-newspaper','সংবাদ ও ইভেন্ট'],['team','fa-users','নেতৃত্ব'],['stories','fa-comments','মানুষের কথা'],['volunteers','fa-hand-holding-heart','স্বেচ্ছাসেবক আবেদন'],['messages','fa-envelope','বার্তা'],['links','fa-link','লিংক ও সংযোগ'],['content','fa-pen-nib','সাইটের লেখা ও ছবি'],['theme','fa-palette','থিম ও ডিজাইন'],['settings','fa-gear','সাইট সেটিংস'],['help','fa-circle-question','সেটআপ গাইড']];
+const NAV=[['dashboard','fa-gauge-high','ড্যাশবোর্ড'],['activities','fa-list-check','কার্যক্রম'],['projects','fa-diagram-project','প্রকল্প'],['gallery','fa-images','গ্যালারি'],['news','fa-newspaper','সংবাদ ও ইভেন্ট'],['team','fa-users','নেতৃত্ব'],['structure','fa-sitemap','কাঠামো'],['stories','fa-comments','মানুষের কথা'],['volunteers','fa-hand-holding-heart','স্বেচ্ছাসেবক আবেদন'],['messages','fa-envelope','বার্তা'],['links','fa-link','লিংক ও সংযোগ'],['content','fa-pen-nib','সাইটের লেখা ও ছবি'],['theme','fa-palette','থিম ও ডিজাইন'],['settings','fa-gear','সাইট সেটিংস'],['help','fa-circle-question','সেটআপ গাইড']];
 const BN_NAV=['dashboard','projects','volunteers','links'];
 const newCount=k=>D[k].filter(x=>x.status==='new').length;
 function renderNav(){const c={volunteers:newCount('volunteers'),messages:newCount('messages'),links:(L.cfg&&!DRIVE_ON())?'!':0};
   $('#snav').innerHTML=NAV.map(([r,ic,l])=>`<a class="nv ${route===r?'on':''}" href="#/${r}"><i class="fa-solid ${ic}"></i>${l}${c[r]?`<span class="cnt">${bn(c[r])}</span>`:''}</a>`).join('');
-  $('#bnav').innerHTML=BN_NAV.map(r=>{const n=NAV.find(x=>x[0]===r);return `<a class="bn ${route===r?'on':''}" href="#/${r}"><i class="fa-solid ${n[1]}"></i>${n[2].split(' ')[0]}${c[r]?`<span class="cnt">${bn(c[r])}</span>`:''}</a>`}).join('')+`<button type="button" class="bn" id="bn-more"><i class="fa-solid fa-bars"></i>আরও</button>`;
+  $('#bnav').innerHTML=BN_NAV.map(r=>{const n=NAV.find(x=>x[0]===r);return `<a class="bn ${route===r?'on':''}" href="#/${r}"><i class="fa-solid ${n[1]}"></i>${n[2].split(' ')[0]}${c[r]?`<span class="cnt">${bn(c[r])}</span>`:''}</a>`}).join('');
   const more=$('#bn-more');if(more)more.onclick=openSide}
 function openSide(){$('#side').classList.add('open');$('#ov').classList.add('open');document.body.classList.add('lock')}
 function closeSide(){$('#side').classList.remove('open');$('#ov').classList.remove('open');if(!modal.classList.contains('open'))document.body.classList.remove('lock')}
@@ -450,6 +464,7 @@ addEventListener('hashchange',()=>{if(user&&!$('#app').hidden)go()});
 /* ---------- views ---------- */
 let rq=0;function schedule(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;renderNav();renderView(false)})}
 function renderView(force){const v=$('#view');
+if(route==='structure'){if(!L.team){v.innerHTML=`<div class="sec-h"><h2>সাংগঠনিক কাঠামো</h2></div>${skel(2)}`;return}if(force||!$('#oc-board')){v.innerHTML=viewOrgChart();ocRender(ocLoad())}return}
   if(route==='content'){renderContent(force);return}
   if(route==='links'){renderLinks(force);return}
   if(route==='theme'){renderTheme(force);return}
@@ -618,12 +633,48 @@ const LK=[
  {k:'facebook',label:'ফেসবুক পেজ লিংক',type:'url',full:1,ph:'https://facebook.com/…'},
  {k:'youtube',label:'ইউটিউব চ্যানেল লিংক',type:'url',full:1,ph:'https://youtube.com/@…'},
  {k:'whatsapp',label:'WhatsApp লিংক',type:'url',full:1,ph:'https://wa.me/8801XXXXXXXXX'},
+ {k:'wa_channel',label:'WhatsApp চ্যানেল লিংক (নতুন খবর পাঠানোর জন্য) — ঐচ্ছিক',type:'url',full:1,ph:'https://whatsapp.com/channel/…'},
  {k:'mapEmbed',label:'Google Map এম্বেড লিংক',type:'url',full:1,help:'Google Maps → আপনার ঠিকানা → Share → Embed a map → কোডের ভেতরের <b>src="…"</b> এর লিংকটুকু (https://www.google.com/maps/embed?…) পেস্ট করুন।'},
  {k:'notice_link',label:'নোটিশ বারের লিংক (ঐচ্ছিক)',type:'url',full:1}];
 const lkf=k=>LK.find(f=>f.k===k);
 const lkVal=k=>{if(k==='cfg_siteUrl')return CFG.siteUrl||'';if(k==='cfg_scriptUrl')return CFG.scriptUrl||'';if(k==='cfg_folderUrl')return CFG.driveFolderUrl||'';if(k==='logo')return(D.content.img||{}).logo||'';return(D.site||{})[k]||''};
 const SCRIPT_RX=/^https:\/\/script\.google\.com\/(a\/[\w.-]+\/)?macros\/s\/[\w-]+\/(exec|dev)$/;
 const pill=(ok,a,b)=>`<span class="pill ${ok?'p-done':'p-new'}" style="margin:0 0 0 8px;vertical-align:middle">${ok?a:b}</span>`;
+const OC_SEED=[{"nodes": [{"t_bn": "উপদেষ্টা পরিষদ", "t_en": "Advisory Council", "s_bn": "পরামর্শ ও দিকনির্দেশনা", "s_en": "Advice & guidance", "sz": "l"}]}, {"nodes": [{"t_bn": "সভাপতি", "t_en": "President"}]}, {"nodes": [{"t_bn": "সহ-সভাপতি", "t_en": "Vice President"}]}, {"peer": "both", "nodes": [{"t_bn": "সাধারণ সম্পাদক", "t_en": "General Secretary"}, {"t_bn": "সহ-সাধারণ সম্পাদক", "t_en": "Joint General Secretary"}]}, {"conn": "none", "nodes": [{"t_bn": "প্রযুক্তি সম্পাদক", "t_en": "Technology Secretary"}, {"t_bn": "অর্থ ও প্রযুক্তি সম্পাদক", "t_en": "Finance & Technology Secretary"}, {"t_bn": "অর্থ সম্পাদক", "t_en": "Finance Secretary"}]}, {"nodes": [{"t_bn": "অতিথি আপ্যায়ন ও অভ্যর্থনা সম্পাদক", "t_en": "Guest Reception & Hospitality Secretary", "sz": "s"}, {"t_bn": "প্রচার ও প্রকাশনা সম্পাদক", "t_en": "Publicity & Publications Secretary", "sz": "s"}, {"t_bn": "ওলামা বিষয়ক সম্পাদক", "t_en": "Ulama Affairs Secretary", "sz": "s"}, {"t_bn": "দপ্তর সম্পাদক", "t_en": "Office Secretary", "sz": "s"}, {"t_bn": "মঞ্চ ও প্যান্ডেল ব্যবস্থাপনা সম্পাদক", "t_en": "Stage & Pandal Management Secretary", "sz": "s"}]}, {"nodes": [{"t_bn": "সহকারী সম্পাদক", "t_en": "Assistant Secretary"}]}, {"nodes": [{"t_bn": "স্বেচ্ছাসেবক সমন্বয়ক", "t_en": "Volunteer Coordinator"}]}, {"nodes": [{"t_bn": "স্বেচ্ছাসেবক সহকারী সমন্বয়ক", "t_en": "Assistant Volunteer Coordinator"}]}];
+const OC_F=['t_bn','t_en','s_bn','s_en','sz','mid'];
+function ocNode(n){return `<div class="ocn sz-${n.sz||'m'}" ${OC_F.map(k=>`data-${k}="${esc(n[k]||'')}"`).join(' ')}><span class="ocg" title="টেনে সরান"><i class="fa-solid fa-grip-vertical"></i></span><div class="oct"><b></b><small></small><em></em></div><button type="button" class="btn btn-line btn-sm" data-oc="nedit" aria-label="সম্পাদনা"><i class="fa-solid fa-pen"></i></button></div>`}
+function ocPaint(el){const d=el.dataset,m=D.team.find(x=>x.id===d.mid);$('b',el).textContent=d.t_bn||d.t_en||'(নাম দিন)';$('small',el).textContent=d.s_bn||'';$('em',el).textContent=m?(m.name_bn||m.name_en||''):'';el.className='ocn sz-'+(d.sz||'m')+(el===OC.sel?' sel':'')}
+function ocRow(l){return `<div class="ocrow" data-peer="${l.peer==='both'?'both':'none'}" data-conn="${l.conn==='none'?'none':'arrow'}"><div class="ochead"><span class="ocrg" title="সারি টেনে সরান"><i class="fa-solid fa-grip"></i></span><b class="ocrn"></b><span class="stbt"><button type="button" class="btn btn-line btn-sm" data-oc="nadd" aria-label="এই সারিতে বক্স যোগ"><i class="fa-solid fa-plus"></i> বক্স</button><button type="button" class="btn btn-line btn-sm" data-oc="peer" aria-label="পাশাপাশি তীর"><i class="fa-solid fa-arrows-left-right"></i></button><button type="button" class="btn btn-line btn-sm" data-oc="conn" aria-label="নিচের তীর"><i class="fa-solid fa-arrow-down"></i></button><button type="button" class="btn btn-line btn-sm" data-oc="rup" aria-label="সারি ওপরে"><i class="fa-solid fa-chevron-up"></i></button><button type="button" class="btn btn-line btn-sm" data-oc="rdn" aria-label="সারি নিচে"><i class="fa-solid fa-chevron-down"></i></button><button type="button" class="btn btn-line btn-sm" data-oc="radd" aria-label="নিচে নতুন সারি"><i class="fa-solid fa-plus"></i></button><button type="button" class="btn btn-line btn-sm" data-oc="rdel" aria-label="সারি মুছুন"><i class="fa-solid fa-minus"></i></button></span></div><div class="oclist">${(l.nodes||[]).map(ocNode).join('')}</div></div>`}
+const OC={sel:null};
+function viewOrgChart(){return `<div class="sec-h"><h2>সাংগঠনিক কাঠামো</h2></div>
+  <p class="sub">এখানে সাইটের কাঠামো-চিত্র বানান। প্রতিটি <b>সারি</b> একটি ধাপ — একই সারির বক্সগুলো সমমান, পাশাপাশি। <b>বক্স</b> টেনে (ড্র্যাগ করে) এক সারি থেকে অন্য সারিতে নিন; <b>✎</b> চেপে নাম, ছোট লেখা, আকার ও সদস্য বদলান। সারির <b>+ বক্স</b>, <b>⇄</b> (পাশাপাশি তীর), <b>↓</b> (নিচের তীর চালু/বন্ধ), <b>⌃⌄</b> (সারি ওপর-নিচ), <b>+</b> (নিচে নতুন সারি), <b>−</b> (সারি মুছুন)।</p>
+  <div id="oc-board"></div>
+  <div class="card pad" id="oc-ed" hidden style="margin-top:14px"><b>বক্স সম্পাদনা</b>
+   <div class="ocf"><label>নাম (বাংলা)<input data-f="t_bn" maxlength="80"></label><label>Name (English)<input data-f="t_en" maxlength="80"></label><label>ছোট লেখা (বাংলা) — ঐচ্ছিক<input data-f="s_bn" maxlength="80"></label><label>Small text (English)<input data-f="s_en" maxlength="80"></label>
+   <label>আকার<select data-f="sz"><option value="m">মাঝারি</option><option value="l">বড়</option><option value="s">ছোট</option></select></label><label>সদস্য (ঐচ্ছিক — নাম ও ছবি বক্সে দেখাবে)<select data-f="mid" id="oc-mid"></select></label></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" class="btn btn-line btn-sm" data-oc="ndel"><i class="fa-solid fa-trash"></i> বক্স মুছুন</button><button type="button" class="btn btn-gold btn-sm" data-oc="ndone"><i class="fa-solid fa-check"></i> ঠিক আছে</button></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn btn-line" data-oc="add"><i class="fa-solid fa-plus"></i> নতুন সারি</button><button type="button" class="btn btn-line" data-oc="seed"><i class="fa-solid fa-wand-magic-sparkles"></i> নমুনা কাঠামো বসান</button><button type="button" class="btn btn-gold" data-oc="save"><i class="fa-solid fa-check"></i> সংরক্ষণ</button></div>`}
+function ocNum(){$$('#oc-board .ocrow').forEach((r,i)=>{$('.ocrn',r).textContent='সারি '+bn(i+1);$('.oclist',r).dataset.n=i})}
+function ocRender(levels){OC.sel=null;const b=$('#oc-board');b.innerHTML=levels.length?levels.map(ocRow).join(''):'<p class="sub">কাঠামো এখনো ফাঁকা। "নতুন সারি" চাপুন, অথবা "নমুনা কাঠামো বসান" দিয়ে শুরু করুন।</p>';$$('.ocn',b).forEach(ocPaint);ocNum();ocSort();$('#oc-ed').hidden=true;
+  $('#oc-mid').innerHTML='<option value="">— কোনো সদস্য নয় —</option>'+[...D.team].map(m=>`<option value="${m.id}">${esc(m.name_bn||m.name_en||'')} (${esc(slotLabel[m.slot]||m.role_bn||'')})</option>`).join('')}
+function ocLoad(){const c=D.site&&D.site.org_chart;return(c&&Array.isArray(c.levels))?c.levels:[]}
+function ocRead(){return $$('#oc-board .ocrow').map(r=>({peer:r.dataset.peer,conn:r.dataset.conn,nodes:$$('.ocn',r).map(n=>{const o={};OC_F.forEach(k=>{if(n.dataset[k])o[k]=n.dataset[k]});return o}).filter(o=>o.t_bn||o.t_en)})).filter(l=>l.nodes.length)}
+function ocSort(){if(!window.Sortable){if(!ocSort.l){ocSort.l=1;const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js';sc.onload=ocSort;document.head.appendChild(sc)}return}
+  $$('#oc-board .oclist').forEach(el=>{if(!el._s)el._s=new Sortable(el,{group:'ocn',animation:160,handle:'.ocg',ghostClass:'stghost'})});const B=$('#oc-board');if(B&&!B._s)B._s=new Sortable(B,{animation:160,handle:'.ocrg',draggable:'.ocrow',ghostClass:'stghost',onEnd:ocNum})}
+function ocSelect(n){OC.sel=n;$$('#oc-board .ocn').forEach(ocPaint);const ed=$('#oc-ed');if(!n){ed.hidden=true;return}ed.hidden=false;$$('[data-f]',ed).forEach(f=>{f.value=n.dataset[f.dataset.f]||(f.dataset.f==='sz'?'m':'')});ed.scrollIntoView({behavior:'smooth',block:'nearest'})}
+document.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('#oc-ed [data-f]');if(f&&OC.sel){OC.sel.dataset[f.dataset.f]=f.value;ocPaint(OC.sel)}});
+document.addEventListener('change',e=>{const f=e.target.closest&&e.target.closest('#oc-ed [data-f]');if(f&&OC.sel){OC.sel.dataset[f.dataset.f]=f.value;ocPaint(OC.sel)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-oc]');if(!b||!$('#oc-board'))return;const k=b.dataset.oc,mk=h=>{const t=document.createElement('div');t.innerHTML=h;return t.firstElementChild};
+  if(k==='nedit'){ocSelect(b.closest('.ocn'));return}
+  if(k==='ndone'){ocSelect(null);return}
+  if(k==='ndel'){if(OC.sel){OC.sel.remove();ocSelect(null)}return}
+  if(k==='nadd'){const n=mk(ocNode({}));$('.oclist',b.closest('.ocrow')).appendChild(n);ocPaint(n);ocSort();ocSelect(n);return}
+  if(k==='rup'||k==='rdn'){const r=b.closest('.ocrow');if(k==='rup'&&r.previousElementSibling)r.parentNode.insertBefore(r,r.previousElementSibling);if(k==='rdn'&&r.nextElementSibling)r.parentNode.insertBefore(r.nextElementSibling,r);ocNum();return}
+  if(k==='peer'||k==='conn'){const r=b.closest('.ocrow');if(k==='peer')r.dataset.peer=r.dataset.peer==='both'?'none':'both';else r.dataset.conn=r.dataset.conn==='none'?'arrow':'none';return}
+  if(k==='radd'||k==='add'){if($$('#oc-board .ocrow').length>=14){toast('সর্বোচ্চ ১৪টি সারি',true);return}if(!$('#oc-board .ocrow'))$('#oc-board').innerHTML='';const r=mk(ocRow({nodes:[{}]}));if(k==='radd')b.closest('.ocrow').after(r);else $('#oc-board').appendChild(r);$$('.ocn',r).forEach(ocPaint);ocNum();ocSort();return}
+  if(k==='rdel'){const r=b.closest('.ocrow');if($$('.ocn',r).length&&!(await askConfirm('সারি মুছবেন?','সারির সব বক্স মুছে যাবে।')))return;if(OC.sel&&r.contains(OC.sel))ocSelect(null);r.remove();ocNum();return}
+  if(k==='seed'){if($$('#oc-board .ocn').length&&!(await askConfirm('নমুনা বসাবেন?','এখনকার কাঠামো মুছে নমুনা বসবে। (সংরক্ষণ না চাপা পর্যন্ত সাইট বদলাবে না)')))return;ocRender(OC_SEED);toast('নমুনা বসেছে — বদলে সংরক্ষণ চাপুন');return}
+  if(k==='save'){const levels=ocRead();b.classList.add('busy');try{await setDoc(doc(db,'settings','site'),{org_chart:{levels},updatedAt:serverTimestamp()},{merge:true});toast('কাঠামো সংরক্ষিত ✓')}catch(x){fail(x)}finally{b.classList.remove('busy')}}});
 function renderLinks(force){const v=$('#view');
   if(!L.site||!L.content||!L.cfg){v.innerHTML=`<div class="sec-h"><h2>লিংক ও সংযোগ</h2></div>${skel(2)}`;return}
   if(!force&&$('#lk-form',v))return;
@@ -638,7 +689,7 @@ function renderLinks(force){const v=$('#view');
     <details class="fq" style="margin-top:14px"><summary>Web App লিংক কীভাবে পাবেন (ধাপে ধাপে) <i class="fa-solid fa-chevron-down"></i></summary><div><ol class="steps"><li><b>script.google.com</b> খুলে যে Google অ্যাকাউন্টের Drive-এ ছবি রাখতে চান তা দিয়ে লগইন করুন → <b>New project</b>।</li><li><code>Code.gs</code>-এর সব লেখা মুছে আমার দেওয়া <b>drive-upload.gs</b> ফাইলের লেখা পেস্ট করুন।</li><li>বাঁ দিকে ⚙ <b>Project Settings</b> → "Show appsscript.json manifest file" টিক দিন → সেই ফাইলে <b>appsscript.json</b> ফাইলের লেখা পেস্ট করুন।</li><li>ওপরে ফাংশন বাছাইয়ে <b>setup</b> বেছে <b>Run</b> চাপুন → অনুমতি চাইলে Advanced → Go to project → Allow।</li><li><b>Deploy → New deployment → Web app</b> → Execute as: <b>Me</b> → Who has access: <b>Anyone</b> → Deploy।</li><li>যে <b>Web app URL</b> (শেষে <code>/exec</code>) পাবেন তা এখানে পেস্ট করে <b>লিংক যাচাই করুন</b> চাপুন, তারপর <b>সংরক্ষণ</b>।</li></ol><p style="margin-top:8px;color:var(--muted)">স্ক্রিপ্ট বদলালে Deploy → Manage deployments → ✏ → Version: <b>New version</b> দিয়ে আবার ডিপ্লয় করতে হবে।</p></div></details></section>
    <section class="card pad set-sec" id="lk3"><h3><i class="fa-solid fa-image"></i>লোগো</h3><p>আপলোড করুন অথবা Google Drive/সাধারণ লিংক পেস্ট করুন। ঘর খালি রাখলে ডিফল্ট থাকবে।</p><div class="fgrid">${F('logo')}</div></section>
    <section class="card pad set-sec" id="lk3b"><h3><i class="fa-solid fa-images"></i>হোমপেজের স্লাইড ছবি</h3><p>একটি ছবি দিলে স্থির থাকবে; একাধিক দিলে নিজে নিজে অ্যানিমেশনসহ স্লাইড হবে এবং দর্শক ডানে-বামে সোয়াইপ করতে পারবে (সর্বোচ্চ ৮টি)।</p><div id="hs-rows">${(Array.isArray(D.site.hero_slides)&&D.site.hero_slides.length?D.site.hero_slides:(D.site.hero_img?[{img:D.site.hero_img}]:[])).map(slideRow).join('')}</div><button type="button" class="btn btn-line btn-sm" data-add-slide><i class="fa-solid fa-plus"></i>স্লাইড ছবি যোগ করুন</button></section>
-   <section class="card pad set-sec" id="lk4"><h3><i class="fa-solid fa-share-nodes"></i>সোশ্যাল ও অন্যান্য লিংক</h3><p>এগুলো সাইটের টপবার, ফুটার ও যোগাযোগ পেজে দেখাবে। খালি রাখলে দেখাবে না।</p><div class="fgrid">${F('facebook')}${F('youtube')}${F('whatsapp')}${F('mapEmbed')}${F('notice_link')}</div></section>
+   <section class="card pad set-sec" id="lk4"><h3><i class="fa-solid fa-share-nodes"></i>সোশ্যাল ও অন্যান্য লিংক</h3><p>এগুলো সাইটের টপবার, ফুটার ও যোগাযোগ পেজে দেখাবে। খালি রাখলে দেখাবে না।</p><div class="fgrid">${F('facebook')}${F('youtube')}${F('whatsapp')}${F('wa_channel')}${F('mapEmbed')}${F('notice_link')}</div></section>
    <section class="card pad set-sec" id="lk5"><h3><i class="fa-solid fa-share-from-square"></i>শেয়ার প্রিভিউ ছবি</h3><p>WhatsApp/Facebook-এ সাইটের লিংক শেয়ার করলে যে ছবি দেখায় সেটি লিংকের HTML থেকে পড়া হয়, তাই এটি GitHub-এ <b>og-image.jpg</b> নামে ফাইল হিসেবে থাকতে হয়। এখানে পছন্দের ছবি বাছুন, ১২০০×৬৩০ মাপের ফাইল বানান, তারপর GitHub-এ আগেরটির জায়গায় আপলোড করুন।</p>
     <label class="btn btn-line btn-sm up"><i class="fa-solid fa-image"></i><span>ছবি বাছুন</span><input type="file" id="og-file" hidden accept="image/*,.tif,.tiff,.ai,.pdf,.svg"></label>
     <label class="chk" style="margin:12px 0"><input type="checkbox" id="og-name" checked><span>ছবির ওপর সংস্থার নাম লিখুন</span></label>
@@ -661,7 +712,7 @@ async function saveLinks(f){const {data,errs}=collect(f,LK);let bad=errs.length>
    try{await setDoc(doc(db,'adminConfig','main'),{...cfg,updatedAt:serverTimestamp()})}catch(e){if(isPerm(e))local=true;else throw e}
    try{localStorage.setItem('mpf_cfg',JSON.stringify(cfg))}catch(_){}
    Object.assign(CFG,cfg,{perm:local?'1':''});updateSiteLinks();
-   await setDoc(doc(db,'settings','site'),{facebook:data.facebook||'',youtube:data.youtube||'',whatsapp:data.whatsapp||'',mapEmbed:data.mapEmbed||'',notice_link:data.notice_link||'',hero_slides:slides,hero_img:(slides[0]&&slides[0].img)||'',updatedAt:serverTimestamp()},{merge:true});
+   await setDoc(doc(db,'settings','site'),{facebook:data.facebook||'',youtube:data.youtube||'',whatsapp:data.whatsapp||'',wa_channel:data.wa_channel||'',mapEmbed:data.mapEmbed||'',notice_link:data.notice_link||'',hero_slides:slides,hero_img:(slides[0]&&slides[0].img)||'',updatedAt:serverTimestamp()},{merge:true});
    const imgMap={...(D.content.img||{})};if(data.logo)imgMap.logo=data.logo;else delete imgMap.logo;
    await setDoc(doc(db,'settings','content'),{img:imgMap,updatedAt:serverTimestamp()},{mergeFields:['img','updatedAt']});
    {const keep=[...slides.map(x=>x.img),...Object.values(imgMap)].join(' '),gone=[...(beforeSite.hero_slides||[]).map(x=>x.img),beforeSite.hero_img,beforeLogo].map(driveId).filter(id=>id&&!keep.includes(id)&&!stillUsed(id,{site:true}));trashIds(gone)}
@@ -677,7 +728,7 @@ async function testScript(){const f=$('#lk-form'),out=$('#lk-test'),btn=$('[data
    if(fid&&r.rootId&&r.rootId!==fid)row('w','স্ক্রিপ্ট কাজ করছে, কিন্তু আপনার দেওয়া ফোল্ডার ব্যবহার করছে না','স্ক্রিপ্টটি পুরনো সংস্করণ — নতুন drive-upload.gs পেস্ট করে New version হিসেবে আবার Deploy করুন। এখন ফোল্ডার: '+(r.folder||''));
    else{row('y','স্ক্রিপ্ট কাজ করছে — Drive সংযোগ ঠিক আছে','ফোল্ডার: '+(r.folder||'')+(r.custom?' (আপনার নির্বাচিত)':' (স্বয়ংক্রিয়)'));const a=$('#lk-folder');if(a&&r.url&&!fu){a.href=r.url;a.hidden=false}}
   }catch(e){row('n','যাচাই ব্যর্থ',e.message)}finally{btn.classList.remove('busy')}}
-function exportBackup(){const out={exportedAt:new Date().toISOString(),projects:D.projects,gallery:D.gallery,news:D.news,team:D.team,testimonials:D.stories,volunteers:D.volunteers,messages:D.messages,settings:{site:D.site,content:D.content},adminConfig:{scriptUrl:CFG.scriptUrl,siteUrl:CFG.siteUrl,driveFolderUrl:CFG.driveFolderUrl}};
+function exportBackup(){const out={exportedAt:new Date().toISOString(),activities:D.activities,projects:D.projects,gallery:D.gallery,news:D.news,team:D.team,testimonials:D.stories,volunteers:D.volunteers,messages:D.messages,settings:{site:D.site,content:D.content},adminConfig:{scriptUrl:CFG.scriptUrl,siteUrl:CFG.siteUrl,driveFolderUrl:CFG.driveFolderUrl}};
   const json=JSON.stringify(out,(k,v)=>(v&&typeof v==='object'&&typeof v.toDate==='function')?v.toDate().toISOString():v,2);
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='mpf-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('ব্যাকআপ ডাউনলোড হচ্ছে')}
 document.addEventListener('click',e=>{if(e.target.closest('[data-lk-test]'))testScript();if(e.target.closest('[data-backup]'))exportBackup()});
@@ -814,7 +865,8 @@ const SETG=[
  {id:'g3',icon:'fa-chart-simple',t:'হোমপেজের পরিসংখ্যান',d:'সর্বোচ্চ ৬টি। "মোট প্রকল্প" বেছে নিলে সংখ্যা স্বয়ংক্রিয় হবে। সঠিক সংখ্যাই দিন।',rep:'stats'},
  {id:'g4',icon:'fa-hand-holding-dollar',t:'সহায়তা গ্রহণের অফিসিয়াল মাধ্যম',d:'শুধু সংস্থার অফিসিয়াল/মার্চেন্ট নম্বর ও অ্যাকাউন্ট দিন — ব্যক্তিগত নয়। খালি রাখলে সাইটে "শীঘ্রই যুক্ত হবে" দেখাবে।',f:[
   {k:'payments.bkash',label:'বিকাশ নম্বর',type:'tel'},{k:'payments.nagad',label:'নগদ নম্বর',type:'tel'},{k:'payments.rocket',label:'রকেট নম্বর',type:'tel'},{k:'payments.bank_name',label:'ব্যাংকের নাম',max:80},
-  {k:'payments.bank_branch',label:'শাখা',max:80},{k:'payments.bank_acc_name',label:'অ্যাকাউন্টের নাম',max:100},{k:'payments.bank_acc_no',label:'অ্যাকাউন্ট নম্বর',max:40}]},
+  {k:'payments.bank_branch',label:'শাখা',max:80},{k:'payments.bank_acc_name',label:'অ্যাকাউন্টের নাম',max:100},{k:'payments.bank_acc_no',label:'অ্যাকাউন্ট নম্বর',max:40},
+   {k:'donate_confirm_bn',label:'দান নিশ্চিতকরণ নির্দেশনা (বাংলা) — ঐচ্ছিক',type:'textarea',rows:3,max:400,full:1,ph:'যেমন: সহায়তা পাঠানোর পর ট্রানজেকশন আইডি ও আপনার নাম জানান।'},{k:'donate_confirm_en',label:'Donation confirmation note (English) — optional',type:'textarea',rows:3,max:400,full:1}]},
  {id:'g5',icon:'fa-file-pdf',t:'প্রতিবেদন (PDF)',d:'বার্ষিক প্রতিবেদন/আয়-ব্যয়ের PDF Google Drive-এ রেখে "Anyone with the link" করে লিংক দিন।',rep:'reports'}];
 const allSetFields=SETG.flatMap(g=>g.f||[]);
 const statRow=s=>`<div class="rep" data-row="stats"><div class="fld"><label>ধরন</label><select data-s="mode"><option value="num" ${s.n==='@projects'?'':'selected'}>নির্দিষ্ট সংখ্যা</option><option value="projects" ${s.n==='@projects'?'selected':''}>মোট প্রকল্প (স্বয়ংক্রিয়)</option></select></div><div class="fld"><label>সংখ্যা</label><input data-s="n" type="number" min="0" inputmode="numeric" value="${s.n==='@projects'?'':esc(s.n)}"></div><div class="fld"><label>শেষে চিহ্ন</label><input type="text" data-s="suffix" maxlength="3" value="${esc(s.suffix||'')}" placeholder="+"></div><div class="fld"><label>লেবেল (বাংলা)</label><input type="text" data-s="label_bn" maxlength="80" value="${esc(s.label_bn||'')}"></div><div class="fld"><label>Label (English)</label><input type="text" data-s="label_en" maxlength="80" value="${esc(s.label_en||'')}"></div><button type="button" class="btn btn-line btn-sm rm" data-rm><i class="fa-solid fa-trash-can"></i>সরান</button></div>`;
