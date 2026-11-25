@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D2F28">
+<title>অ্যাডমিন ব্যবহার ম্যানুয়াল | মানব প্রয়াস ফাউন্ডেশন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--dark:#0D2F28;--green:#154238;--gold:#D6B56D;--cream:#FDFBF7;--bg:#f4f1ea;--text:#1E2B27;--muted:#5b6b66;--line:#e6e0d1;--red:#a42222;--blue:#2463a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 'Hind Siliguri','Inter',sans-serif}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin:24px auto 60px}
+.hero{background:linear-gradient(130deg,var(--dark),var(--green));color:#fff;border-radius:22px;padding:clamp(22px,5vw,48px);box-shadow:0 16px 38px -20px #0d2f28}
+.eyebrow{color:var(--gold);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:0 0 10px}
+.hero p{max-width:760px;margin:0;color:#e5efeb}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 16px;border:1px solid rgba(255,255,255,.35);border-radius:11px;background:transparent;color:#fff;text-decoration:none;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.notice{margin:18px 0;padding:14px 16px;border:1px solid #ead69e;border-radius:12px;background:#fff8e6;color:#604c10}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.toc,.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px -7px rgba(13,47,40,.35)}
+.toc{position:sticky;top:14px;padding:16px}
+.toc h2{font-size:18px;color:var(--dark);margin:0 0 10px}
+.toc a{display:block;padding:6px 8px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:14px}
+.toc a:hover{background:var(--cream);color:var(--dark)}
+.content{min-width:0}
+.card{padding:clamp(18px,3vw,26px);margin-bottom:16px;scroll-margin-top:16px}
+h2{color:var(--dark);font-size:24px;line-height:1.35;margin:0 0 10px}
+h3{color:var(--dark);font-size:19px;margin:20px 0 6px}
+p{margin:8px 0}
+ul,ol{padding-left:24px;margin:8px 0}
+li{margin:5px 0}
+.muted{color:var(--muted)}
+.step{display:grid;grid-template-columns:34px 1fr;gap:10px;margin:12px 0}
+.num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--gold);font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px;font-size:14.5px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--cream);color:var(--dark)}
+.icon{display:inline-grid;place-items:center;min-width:36px;height:34px;padding:0 8px;border-radius:9px;background:#f3efe6;color:var(--dark);font-size:17px}
+.warning{padding:12px 14px;border-left:4px solid #c77a0a;background:#fff8e6;border-radius:8px}
+.danger{padding:12px 14px;border-left:4px solid var(--red);background:#fdecec;border-radius:8px}
+.ok{padding:12px 14px;border-left:4px solid #0f8a5f;background:#e7f6ee;border-radius:8px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:#e7f6ee;color:#0b6b48;font-size:13px;font-weight:700}
+code{padding:2px 5px;border-radius:5px;background:#f3efe6;overflow-wrap:anywhere}
+.footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.toc{position:static}.toc nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px}}
+@media print{body{background:#fff;font-size:12pt}.wrap{width:100%;margin:0}.hero{box-shadow:none;border-radius:0;padding:20px}.actions,.toc{display:none!important}.layout{display:block;margin:10px 0}.card{box-shadow:none;break-inside:avoid;border-color:#bbb}.notice,.warning,.danger,.ok{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{text-decoration:none}.footer{margin:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow"><i class="fa-solid fa-hands-holding-child"></i> মানব প্রয়াস ফাউন্ডেশন</p>
+    <h1>অ্যাডমিন ব্যবহার ম্যানুয়াল</h1>
+    <p>কোন মেনুতে কী আছে, কোন আইকনে চাপলে কী হবে, কীভাবে তথ্য ও ছবি যোগ করবেন—সহজ ধাপে দেখুন।</p>
+    <div class="actions">
+      <a class="btn primary" href="./index.html#/help"><i class="fa-solid fa-arrow-left"></i> সেটআপ গাইডে ফিরুন</a>
+      <button class="btn" type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> প্রিন্ট / PDF</button>
+    </div>
+  </header>
+
+  <div class="notice"><b><i class="fa-solid fa-circle-info"></i> আগে জেনে নিন:</b> অ্যাডমিনে করা পরিবর্তন সংরক্ষণ করলে পাবলিক সাইটে দেখা যায়। লগইন, পাসওয়ার্ড, আবেদনকারীর তথ্য বা ব্যাকআপ ফাইল কাউকে দেবেন না।</div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="ম্যানুয়ালের বিষয়সূচি">
+      <h2><i class="fa-solid fa-list"></i> বিষয়সূচি</h2>
+      <nav>
+        <a href="#start">১. শুরু করুন</a>
+        <a href="#icons">২. আইকন ও বাটন</a>
+        <a href="#common">৩. যোগ, সম্পাদনা, মুছুন</a>
+        <a href="#menu">৪. মেনু পরিচিতি</a>
+        <a href="#media">৫. ছবি, ভিডিও, PDF</a>
+        <a href="#notice">৬. নোটিশ দেখানো/লুকানো</a>
+        <a href="#setup">৭. সেটআপ গাইড</a>
+        <a href="#safety">৮. নিরাপত্তা ও ব্যাকআপ</a>
+        <a href="#help">৯. সমস্যা হলে</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section class="card" id="start">
+        <h2>১. শুরু করুন</h2>
+        <div class="step"><span class="num">১</span><div>Admin পেজ খুলে আপনার অনুমোদিত ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। অ্যাডমিনের লগইন তথ্য অন্য কারও সঙ্গে শেয়ার করবেন না।</div></div>
+        <div class="step"><span class="num">২</span><div>বাম পাশের মেনু থেকে কাজ বেছে নিন—যেমন সংবাদ দিতে <b>সংবাদ ও ইভেন্ট</b>, নোটিশ দিতে <b>সাইট সেটিংস</b>। ফোনে ☰ মেনু চাপলে পাশের মেনু খুলবে; নিচের দ্রুত মেনু থেকেও কয়েকটি পেজ খোলা যায়।</div></div>
+        <div class="step"><span class="num">৩</span><div>তথ্য লোড হতে একটু অপেক্ষা করুন। সবুজ বার্তা সাধারণত কাজ সফল বোঝায়; লাল বার্তা এলে সেটি পড়ে ভুল ঠিক করুন। কোনো পেজে তথ্য না দেখালে <b>সেটআপ গাইড → পরীক্ষা চালান</b> ব্যবহার করুন।</div></div>
+        <p class="muted">নিরাপত্তার জন্য ৩০ মিনিট কোনো কাজ না করলে Admin নিজে লগআউট করতে পারে। কাজ শেষে নিচের <b>লগআউট</b> চাপুন।</p>
+      </section>
+
+      <section class="card" id="icons">
+        <h2>২. আইকন ও বাটনের অর্থ</h2>
+        <p>একই আইকন একাধিক পেজে থাকতে পারে। বাটনের পাশের বাংলা লেখা দেখে কাজটি নিশ্চিত করুন।</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>আইকন / লেখা</th><th>এর কাজ</th><th>চাপলে কী হবে</th></tr></thead>
+            <tbody>
+              <tr><td><span class="icon"><i class="fa-solid fa-plus"></i></span> নতুন যোগ</td><td>নতুন তথ্য তৈরি</td><td>একটি ফর্ম খুলবে। প্রয়োজনীয় ঘর পূরণ করে সংরক্ষণ করুন।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-pen"></i></span> সম্পাদনা</td><td>আগের তথ্য বদলানো</td><td>বর্তমান তথ্যসহ ফর্ম খুলবে; পরিবর্তন শেষে সংরক্ষণ করুন।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-trash-can"></i></span> মুছুন</td><td>তথ্য/ছবি সরানো</td><td>নিশ্চিতকরণ চাইবে। মুছলে তথ্য সাইট থেকে চলে যায়; Drive যুক্ত থাকলে ব্যবহৃত মিডিয়া Drive-এর Trash-এ যেতে পারে।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-cloud-arrow-up"></i></span> আপলোড</td><td>ফোন/কম্পিউটার থেকে ফাইল নেওয়া</td><td>ফাইল বাছার পর Drive-এ আপলোড হয়। শেষ না হওয়া পর্যন্ত পেজ বন্ধ করবেন না।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-image"></i></span> / <span class="icon"><i class="fa-solid fa-images"></i></span> ছবি</td><td>ছবি বা গ্যালারি</td><td>ছবি দেখা, যোগ বা পরিচালনা করা। এটি <b>স্ক্রিনশট তোলার বাটন নয়</b>; Admin-এ আলাদা স্ক্রিনশট তোলার আইকন নেই।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-magnifying-glass"></i></span> খুঁজুন</td><td>তালিকায় তথ্য খোঁজা</td><td>নাম/শিরোনামের কিছু অংশ লিখলে মিল থাকা আইটেম দেখাবে।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-arrow-up"></i></span> / <span class="icon"><i class="fa-solid fa-arrow-down"></i></span></td><td>ক্রম বদলানো</td><td>যে তালিকায় আছে, সেখানে আইটেম ওপর বা নিচে যাবে। কিছু পরিবর্তন সঙ্গে সঙ্গে সংরক্ষিত হয়।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-floppy-disk"></i></span> সংরক্ষণ করুন</td><td>পরিবর্তন প্রকাশ</td><td>ফর্মের তথ্য Firebase-এ সংরক্ষিত হবে এবং পাবলিক সাইটে দেখা যাবে। “অসংরক্ষিত পরিবর্তন” থাকলে অবশ্যই চাপুন।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-eye"></i></span> সাইট</td><td>পাবলিক সাইট দেখা</td><td>সাইট নতুন ট্যাবে খুলবে; এখানে কিছু পরিবর্তন হবে না।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-file-csv"></i></span> CSV ডাউনলোড</td><td>আবেদনের তালিকা নামানো</td><td>আবেদনকারীদের তথ্যসহ ফাইল কম্পিউটারে ডাউনলোড হবে। এটি ব্যক্তিগত তথ্য—পাবলিক করবেন না।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-check"></i></span> চিহ্নিত / ঠিক আছে</td><td>কাজ সম্পন্ন বলা</td><td>যেমন আবেদনকারীর সঙ্গে যোগাযোগ হয়ে গেলে সেটি সম্পন্ন হিসেবে চিহ্নিত করে।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-rotate-left"></i></span> ডিফল্টে ফিরান</td><td>আগের মূল লেখা ফেরানো</td><td>সাইটের লেখা ও ছবি পেজে ওই ঘরের কাস্টম লেখা সরিয়ে মূল ডিফল্ট ব্যবহার করে। তারপর সংরক্ষণ করুন।</td></tr>
+              <tr><td><span class="icon"><i class="fa-regular fa-copy"></i></span> কপি</td><td>লেখা কপি করা</td><td>যেমন Security Rules ক্লিপবোর্ডে কপি হবে; পরে Firebase Console-এ পেস্ট করতে হয়।</td></tr>
+              <tr><td><span class="icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span> বাইরের তীর</td><td>অন্য পেজে যাওয়া</td><td>সাইট বা Drive-এর মতো অন্য ঠিকানা সাধারণত নতুন ট্যাবে খুলবে।</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="common">
+        <h2>৩. নতুন তথ্য যোগ, সম্পাদনা ও মুছুন</h2>
+        <ol>
+          <li>বাম মেনুতে সঠিক বিভাগ খুলুন। <b>নতুন …</b> বা <b>+</b> চাপুন।</li>
+          <li>লাল <b>*</b> চিহ্ন থাকা ঘরগুলো অবশ্যই পূরণ করুন। বাংলা শিরোনাম ও বিবরণ সহজ ভাষায় লিখুন; English ঘর ঐচ্ছিক হলে ফাঁকা রাখতে পারবেন।</li>
+          <li>ছবি দিলে ফর্মের ছবির প্রিভিউ/সবুজ যাচাই বার্তা দেখুন। ছবি আপলোড শেষ হওয়ার পর ফর্মের <b>সংরক্ষণ করুন</b> চাপুন।</li>
+          <li>আগের তথ্য বদলাতে কার্ডের <b>সম্পাদনা</b> চাপুন। ভুল তথ্য মুছতে ট্র্যাশ আইকন চাপুন এবং নিশ্চিতকরণ পড়ে সিদ্ধান্ত নিন।</li>
+          <li>কাজ শেষ হলে পাবলিক সাইট খুলে দেখে নিন।</li>
+        </ol>
+        <div class="warning"><b>সতর্কতা:</b> ফর্মে ছবি মুছে দেওয়া আর পুরো আইটেম মুছে দেওয়া আলাদা। পুরো আইটেম মুছলে সেটি সাইট থেকে সরবে। নিশ্চিত না হলে মুছবেন না।</div>
+      </section>
+
+      <section class="card" id="menu">
+        <h2>৪. বাম পাশের মেনু—কোনটি কী করে</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>মেনু</th><th>এখানে কী করবেন</th><th>সহজ উদাহরণ</th></tr></thead>
+            <tbody>
+              <tr><td><b>ড্যাশবোর্ড</b></td><td>সাইটের সারাংশ, মোট প্রকল্প/ছবি/সংবাদ, সাম্প্রতিক আবেদন-বার্তা ও সাইট কতটা সম্পূর্ণ—দেখুন।</td><td>দ্রুত নতুন প্রকল্প/সংবাদ যোগ বা একসাথে ছবি যোগ।</td></tr>
+              <tr><td><b>কার্যক্রম</b></td><td>সংস্থার চলমান কাজের শিরোনাম, ক্যাটাগরি, বিবরণ ও ছবি পরিচালনা।</td><td>নতুন কার্যক্রম যোগ করুন; ছবি ও অতিরিক্ত ছবির তালিকা দিতে পারেন।</td></tr>
+              <tr><td><b>প্রকল্প</b></td><td>প্রকল্পের অবস্থা, নাম, স্থান, সময়, উদ্দেশ্য, বিবরণ, আগে/পরে ছবি ও ভিডিও দিন।</td><td>অবস্থা: চলমান, সম্পন্ন বা পরিকল্পিত বেছে নিন।</td></tr>
+              <tr><td><b>গ্যালারি</b></td><td>ছবি ও ভিডিওর ক্যাপশনসহ গ্যালারি পরিচালনা।</td><td>“একসাথে অনেক ছবি” দিয়ে একাধিক ছবি যোগ করুন।</td></tr>
+              <tr><td><b>সংবাদ ও ইভেন্ট</b></td><td>তারিখ, শিরোনাম, বিবরণ ও ছবি দিয়ে খবর/অনুষ্ঠান প্রকাশ।</td><td>তারিখ আবশ্যক; নতুন তারিখের সংবাদ আগে দেখায়।</td></tr>
+              <tr><td><b>নেতৃত্ব</b></td><td>নেতার নাম, পদ, পরিচয় ও ছবি পরিচালনা।</td><td>“অন্যান্য” পদ বাছলে নিজের পদবির নাম লিখুন।</td></tr>
+              <tr><td><b>কাঠামো</b></td><td>সাংগঠনিক চার্টে সারি ও সদস্যের বক্স সাজান।</td><td>বক্স টেনে সরান; নাম/আকার বদলান; শেষে আলাদা “সংরক্ষণ” চাপুন।</td></tr>
+              <tr><td><b>মানুষের কথা</b></td><td>উপকারভোগী/স্বেচ্ছাসেবকের বক্তব্য প্রকাশ।</td><td>নাম, বক্তব্য ও ছবি প্রকাশের সম্মতি নিশ্চিত করে checkbox টিক দিন।</td></tr>
+              <tr><td><b>স্বেচ্ছাসেবক আবেদন</b></td><td>আবেদন দেখুন, যোগাযোগ করুন, নতুন/সব আবেদন ছাঁকুন।</td><td>আবেদন খুলে কল, WhatsApp বা ইমেইল; যোগাযোগ হলে “যোগাযোগ করা হয়েছে” চাপুন।</td></tr>
+              <tr><td><b>বার্তা</b></td><td>পাবলিক সাইট থেকে আসা যোগাযোগ বার্তা পড়ুন।</td><td>বার্তা খুললে নতুন বার্তা পড়া হিসেবে চিহ্নিত হয়; চাইলে ইমেইল বা মুছুন।</td></tr>
+              <tr><td><b>লিংক ও সংযোগ</b></td><td>সাইটের ঠিকানা, Google Drive আপলোড, লোগো, স্লাইড ছবি, সোশ্যাল লিংক ও শেয়ার ছবি।</td><td>Drive লিংক বসিয়ে “লিংক যাচাই করুন”, তারপর “সংরক্ষণ করুন”।</td></tr>
+              <tr><td><b>সাইটের লেখা ও ছবি</b></td><td>সাইটের বিভিন্ন লেখা, ছবি ও লোগো বদলান।</td><td>খুঁজুন, বাংলা/English বদলান, ছবি দিন, তারপর “সংরক্ষণ করুন”।</td></tr>
+              <tr><td><b>থিম ও ডিজাইন</b></td><td>রঙ, বাংলা ফন্ট, কার্ডের কোণ এবং হোমপেজের দৃশ্যমান সেকশন বদলান।</td><td>প্রিভিউ দেখে পছন্দ হলে “সংরক্ষণ করুন”।</td></tr>
+              <tr><td><b>সাইট সেটিংস</b></td><td>ঠিকানা/যোগাযোগ, নোটিশ, পরিসংখ্যান, সহায়তা গ্রহণের মাধ্যম ও PDF প্রতিবেদন।</td><td>ঠিকানা বা নোটিশ বদলে “সংরক্ষণ করুন” চাপুন।</td></tr>
+              <tr><td><b>সেটআপ গাইড</b></td><td>সংযোগ পরীক্ষা, Drive নির্দেশনা, প্রথম অ্যাডমিন ও Firestore Rules।</td><td>এই পেজের উপরের <b>ম্যানুয়াল</b> বাটনে এই নির্দেশিকা খুলবে।</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>কাঠামো চার্টের ছোট বাটন</h3>
+        <ul>
+          <li><i class="fa-solid fa-grip-vertical"></i> বক্সের হাতল ধরে বক্স অন্য জায়গায় টানুন; সারির হাতল ধরে সারি টানুন।</li>
+          <li><b>+ বক্স</b> একই সারিতে সদস্য/পদ যোগ করে। পেন আইকনে নাম, ছোট লেখা, আকার ও নেতৃত্বের তালিকা থেকে সদস্য বাছুন।</li>
+          <li><b>↔</b> একই সারির বক্সের মাঝে দুই দিকের তীর দেখানো চালু/বন্ধ করে; <b>↓</b> নিচের সারির সঙ্গে সংযোগের তীর চালু/বন্ধ করে।</li>
+          <li><b>সারি ওপরে/নিচে</b> চার্টের ধাপ সরায়; <b>+</b> নিচে নতুন সারি; <b>−</b> সারি মুছে দেয়।</li>
+          <li><b>নমুনা কাঠামো বসান</b> বর্তমান চার্টকে নমুনা দিয়ে বদলায়—সতর্কবার্তা পড়ুন। সাইটে প্রকাশ করতে শেষে <b>সংরক্ষণ</b> চাপতে হবে।</li>
+        </ul>
+      </section>
+
+      <section class="card" id="media">
+        <h2>৫. ছবি, ভিডিও ও PDF যোগ করার নিয়ম</h2>
+        <ol>
+          <li>ফর্মে <b>আপলোড / বদলান</b> চাপুন এবং ফোন/কম্পিউটার থেকে ফাইল বাছুন। একাধিক ছবি হলে “ছবি আপলোড (একাধিক)” ব্যবহার করুন।</li>
+          <li>আপলোড চলার সময় পেজ বন্ধ করবেন না। সবুজ <b>ছবি ঠিক আছে</b> বা আপলোড সম্পন্ন বার্তা এলে ফর্ম সংরক্ষণ করুন।</li>
+          <li>Drive-এ নিজে ফাইল রাখলে ফাইলের Share-এ <b>Anyone with the link → Viewer</b> দিন। প্রতিটি ফাইলের আলাদা লিংক দিন—ফোল্ডার লিংক নয়।</li>
+          <li>Drive আপলোড বাটন নিষ্ক্রিয় থাকলে <b>সেটআপ গাইড</b> দেখুন। Drive সংযোগ না থাকলেও উপযুক্ত Drive/YouTube লিংক ফর্মে বসানো যায়।</li>
+        </ol>
+        <p>ছবির ঘরে JPG/PNG/WebP, GIF বা SVG দিতে পারেন; TIFF/AI/PDF ফাইল ছবি হিসেবে দিলে PNG-তে রূপান্তর হতে পারে। প্রতিবেদন অংশে PDF আলাদা ফাইল হিসেবেই দিন। সাধারণ ফাইলের সীমা ১৫ MB, ভিডিওর সীমা ৩০০ MB; বড় ভিডিওর জন্য YouTube-এর <b>Unlisted</b> লিংক ভালো।</p>
+        <div class="warning"><i class="fa-solid fa-triangle-exclamation"></i> ছবি বদলানোর পর সংরক্ষণ না করে ফর্ম বন্ধ করবেন না। শেয়ারিং বন্ধ বা Drive ফাইল মুছে দিলে সাইটেও ছবি দেখা বন্ধ হতে পারে।</div>
+      </section>
+
+      <section class="card" id="notice">
+        <h2>৬. নোটিশ দেখানো বা লুকানো</h2>
+        <ol>
+          <li>বাম মেনু থেকে <b>সাইট সেটিংস</b> খুলুন।</li>
+          <li><b>হোমপেজের ক্যাপশন ও নোটিশ</b> অংশে যান।</li>
+          <li><b>সাইটের উপরে নোটিশ বার দেখান</b> checkbox টিক দিলে নোটিশ চালু, টিক তুলে দিলে বন্ধ। বাংলা বা English নোটিশ লিখুন।</li>
+          <li>চাইলে <b>লিংক ও সংযোগ → সোশ্যাল ও অন্যান্য লিংক → নোটিশ বারের লিংক</b>-এ https:// লিংক দিন।</li>
+          <li>সাইট সেটিংস পেজের নিচে <b>সংরক্ষণ করুন</b> চাপুন। পাবলিক সাইট খুলে দেখে নিন।</li>
+        </ol>
+        <p class="muted">কেউ একই নোটিশ নিজের ব্রাউজারে বন্ধ করলে, একই লেখা থাকা অবস্থায় তার কাছে সেটি আবার নাও দেখা যেতে পারে। নতুন নোটিশ দিলে আবার দেখা যাবে।</p>
+      </section>
+
+      <section class="card" id="setup">
+        <h2>৭. সেটআপ গাইডে কী আছে</h2>
+        <ul>
+          <li><b>পরীক্ষা চালান:</b> Firebase লগইন, অ্যাডমিন অনুমতি, Firestore পড়া/লেখা ও Drive সংযোগ পরীক্ষা করে। লাল/হলুদ ফলাফলের নিচে থাকা নির্দেশনা অনুসরণ করুন।</li>
+          <li><b>সরাসরি আপলোড:</b> Drive আপলোড চালু আছে কি না দেখায়। স্ক্রিপ্ট URL পেতে ও সেট করতে <b>লিংক ও সংযোগ</b> পেজের ধাপগুলো আছে।</li>
+          <li><b>নিজে Drive-এ আপলোড:</b> ফাইল শেয়ার করে তার লিংক Admin-এ দেওয়ার ধাপ আছে।</li>
+          <li><b>প্রথমবার অ্যাডমিন:</b> Firebase Authentication/Firestore-এ অ্যাডমিন অনুমতি দিতে নির্দেশনা আছে। কেবল বিশ্বস্ত ব্যক্তিকে অনুমতি দিন।</li>
+          <li><b>Firestore Security Rules:</b> Rules কপি করে Firebase Console → Firestore Database → Rules-এ Publish করতে হয়। নিয়ম না বুঝে পরিবর্তন করবেন না।</li>
+          <li><b>সমস্যা হলে:</b> অনুমতি, ছবি, সাইটে পরিবর্তন না দেখা এবং পাসওয়ার্ড রিসেটের সাধারণ উত্তর আছে।</li>
+        </ul>
+      </section>
+
+      <section class="card" id="safety">
+        <h2>৮. নিরাপত্তা, CSV ও ব্যাকআপ</h2>
+        <ul>
+          <li>স্বেচ্ছাসেবক CSV ও JSON ব্যাকআপে নাম, ফোন, ঠিকানা, বার্তা বা অন্যান্য ব্যক্তিগত তথ্য থাকতে পারে। নিরাপদ স্থানে রাখুন।</li>
+          <li>ব্যাকআপ, CSV, লগইন তথ্য বা Firebase গোপন তথ্য <b>পাবলিক GitHub repository-তে আপলোড করবেন না</b>। এই ম্যানুয়াল ও Admin-এর HTML ফাইলই আলাদা Admin repository-তে দিতে পারবেন।</li>
+          <li>Drive সংযোগ চালু থাকলে মুছে ফেলা মিডিয়া Trash-এ যেতে পারে; Trash থেকে সাধারণত ৩০ দিনের মধ্যে ফেরানো সম্ভব। তবে ডাটাবেসের মুছে ফেলা আইটেম ব্যাকআপ ছাড়া ফিরবে—এমন নিশ্চয়তা নেই।</li>
+          <li>অনুদানের বিকাশ/নগদ/ব্যাংক তথ্য লেখার আগে নম্বর ও মালিকানা যাচাই করুন। কেবল সংস্থার অফিসিয়াল তথ্য দিন।</li>
+          <li>“মানুষের কথা” পেজে কারও নাম, ছবি বা বক্তব্য প্রকাশের আগে তার সম্মতি নিন।</li>
+        </ul>
+      </section>
+
+      <section class="card" id="help">
+        <h2>৯. সমস্যা হলে কী করবেন</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>সমস্যা</th><th>যা পরীক্ষা করবেন</th></tr></thead>
+            <tbody>
+              <tr><td>“অনুমতি নেই”</td><td>আপনার অ্যাকাউন্ট অ্যাডমিন কি না, Firestore Rules প্রকাশিত কি না—সেটআপ গাইডের পরীক্ষা চালান।</td></tr>
+              <tr><td>ছবি দেখা যাচ্ছে না</td><td>Drive ফাইলের Viewer শেয়ারিং চালু আছে কি না এবং ফাইলের নিজস্ব লিংক দিয়েছেন কি না দেখুন।</td></tr>
+              <tr><td>আপলোড বাটন কাজ করছে না</td><td>Drive Apps Script সংযুক্ত আছে কি না দেখুন; বিকল্পভাবে ফাইলের শেয়ার লিংক দিন।</td></tr>
+              <tr><td>সাইটে পরিবর্তন দেখা যাচ্ছে না</td><td>সঠিক পেজের সংরক্ষণ বাটন চাপা হয়েছে কি না দেখুন; তারপর পাবলিক সাইট নতুন করে খুলুন।</td></tr>
+              <tr><td>পাসওয়ার্ড ভুলে গেছেন</td><td>লগইন পেজে “পাসওয়ার্ড ভুলে গেছেন?” চাপুন, ইমেইল লিখুন এবং ইমেইলের রিসেট লিংক ব্যবহার করুন।</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">সমস্যা থাকলে সঠিক error message-এর স্ক্রিনশট নিন, কিন্তু পাসওয়ার্ড, আবেদনকারীর ব্যক্তিগত তথ্য বা গোপন key যেন ছবিতে না থাকে।</p>
+      </section>
+    </main>
+  </div>
+  <footer class="footer">মানব প্রয়াস ফাউন্ডেশন — Admin ব্যবহার ম্যানুয়াল</footer>
+</div>
+</body>
+</html>
